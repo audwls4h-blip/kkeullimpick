@@ -337,6 +337,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 @media (max-width: 860px) { .tool-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .dropzone {
+  display: block;
   border: 1.5px dashed #c7d6ee;
   background: linear-gradient(180deg, #fbfdff, #f6faff);
   border-radius: var(--radius);
@@ -346,7 +347,8 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
   cursor: pointer;
 }
 .dropzone:hover, .dropzone.is-drag { border-color: var(--primary); background: #f2f7ff; }
-.dropzone .dz-icon { font-size: 30px; margin-bottom: 8px; }
+.dropzone .dz-icon { display: block; font-size: 30px; line-height: 1.1; margin-bottom: 8px; }
+.dropzone span:last-of-type { display: block; }
 .dropzone strong { display: block; font-size: 16px; margin-bottom: 4px; }
 .dropzone span { color: var(--muted); font-size: 13.5px; }
 .dropzone input[type="file"] { display: none; }
