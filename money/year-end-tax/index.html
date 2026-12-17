@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말정산·고향사랑기부제 절세 계산기 | 끌림픽</title>
+<meta name="description" content="고향사랑기부금 10만원까지 100/110, 초과분 44%(국세 40%+지방세 4%) 공제를 정확히 계산하고 세액공제 체크리스트로 예상 환급액을 확인하세요.">
+<meta name="google-adsense-account" content="ca-pub-9476340328436573">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="끌림픽 (KKEULLIM PICK)">
+<meta property="og:title" content="2026 연말정산·고향사랑기부제 절세 계산기 | 끌림픽">
+<meta property="og:description" content="고향사랑기부금 10만원까지 100/110, 초과분 44%(국세 40%+지방세 4%) 공제를 정확히 계산하고 세액공제 체크리스트로 예상 환급액을 확인하세요.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9476340328436573" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="끌림픽 홈">
+      <span class="brand-mark" aria-hidden="true">끌</span>
+      <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+          <a href="../../">홈</a>
+          <a href="../../tools/">웹 도구</a>
+          <a href="../../money/" aria-current="page">절세·금융</a>
+          <a href="../../jobs/">일자리·지원금</a>
+          <a href="../../about/">소개</a>
+          <a href="../../contact/">문의</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치"><a href="../../">홈</a><span class="sep">/</span><a href="../">절세·금융</a><span class="sep">/</span><span>연말정산·고향사랑기부제 계산기</span></nav>
+      <h1 class="page-title">2026 연말정산·세액공제 체크<br>고향사랑기부제 절세 계산기</h1>
+      <p class="page-desc">기부금액을 넣으면 100/110 공제와 초과분 44% 공제를 구간별로 계산합니다. 세액공제 체크리스트로 예상 환급액까지 정리해 보세요.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:22px;">
+    <div class="container">
+      <div class="calc-grid">
+        <div>
+          <div class="tool-card mt-0">
+            <div class="section-head" style="margin-bottom:16px;">
+              <h2 style="font-size:19px;margin-bottom:4px;">① 고향사랑기부제 절세 계산</h2>
+              <p style="font-size:14px;">2026년 기준 · 10만원까지 100/110, 초과분 국세 40% + 지방세 4%</p>
+            </div>
+
+            <div class="field">
+              <label for="donation">기부 금액 (원)</label>
+              <input type="number" id="donation" value="100000" min="0" step="10000" inputmode="numeric">
+              <div class="btn-row mt-8">
+                <button class="btn btn-ghost small" type="button" data-amount="100000">10만원</button>
+                <button class="btn btn-ghost small" type="button" data-amount="200000">20만원</button>
+                <button class="btn btn-ghost small" type="button" data-amount="300000">30만원</button>
+                <button class="btn btn-ghost small" type="button" data-amount="500000">50만원</button>
+              </div>
+            </div>
+
+            <div class="result-card">
+              <h3>구간별 공제 내역</h3>
+              <div class="kv"><span>10만원 이하 부분 공제 (100/110)</span><b id="d-first">-</b></div>
+              <div class="kv"><span>10만원 초과분 국세 공제 (40%)</span><b id="d-over-nat">-</b></div>
+              <div class="kv"><span>10만원 초과분 지방세 감면 (4%)</span><b id="d-over-local">-</b></div>
+              <div class="kv"><span>세액공제 합계</span><b id="d-credit">-</b></div>
+              <div class="kv"><span>실제 부담액</span><b id="d-net">-</b></div>
+              <div class="kv total"><span>실부담률</span><b id="d-rate">-</b></div>
+            </div>
+
+            <div class="result-card mt-16" style="background:#fffbeb;border-color:#fde68a;">
+              <h3 style="color:#a16207;">답례품 (세액공제와 별도)</h3>
+              <div class="kv" style="border-color:#fde68a;"><span>답례품 한도 (기부액의 30%)</span><b id="d-gift-limit">-</b></div>
+              <div class="kv" style="border-color:#fde68a;"><span>실제 제공 한도 (최대 3만원)</span><b id="d-gift">-</b></div>
+              <p class="small" style="margin:10px 0 0;color:#92400e;">답례품은 현금 환급이 아니며, 세액공제액에 더해 계산하지 않습니다. 지자체·품목에 따라 실제 제공 여부가 다릅니다.</p>
+            </div>
+          </div>
+
+          <div class="tool-card">
+            <div class="section-head" style="margin-bottom:16px;">
+              <h2 style="font-size:19px;margin-bottom:4px;">② 세액공제 체크리스트</h2>
+              <p style="font-size:14px;">해당 항목을 체크하고 금액을 입력하면 예상 공제액을 계산합니다.</p>
+            </div>
+
+            <div class="field" style="max-width:320px;">
+              <label for="gross">총급여 (연, 만원)</label>
+              <input type="number" id="gross" value="4500" min="0" step="100" inputmode="numeric">
+              <p class="small text-muted mt-8">총급여 5,500만원 이하 · 초과에 따라 공제율이 달라집니다.</p>
+            </div>
+
+            <div class="check-grid">
+              <div class="check-item" style="flex-wrap:wrap;">
+                <input type="checkbox" id="c-pension">
+                <label for="c-pension" style="flex:1 1 120px;">연금계좌 (연금저축·IRP)<small>최대 900만원, 15% / 12%</small></label>
+                <input type="number" id="a-pension" placeholder="납입액(원)" min="0" step="10000" inputmode="numeric" style="flex:1 1 100%;margin-top:8px;">
+              </div>
+              <div class="check-item" style="flex-wrap:wrap;">
+                <input type="checkbox" id="c-medical">
+                <label for="c-medical" style="flex:1 1 120px;">의료비<small>총급여 3% 초과분, 15%</small></label>
+                <input type="number" id="a-medical" placeholder="연간 의료비(원)" min="0" step="10000" inputmode="numeric" style="flex:1 1 100%;margin-top:8px;">
+              </div>
+              <div class="check-item" style="flex-wrap:wrap;">
+                <input type="checkbox" id="c-education">
+                <label for="c-education" style="flex:1 1 120px;">교육비<small>공제 대상 금액의 15%</small></label>
+                <input type="number" id="a-education" placeholder="연간 교육비(원)" min="0" step="10000" inputmode="numeric" style="flex:1 1 100%;margin-top:8px;">
+              </div>
+              <div class="check-item" style="flex-wrap:wrap;">
+                <input type="checkbox" id="c-rent">
+                <label for="c-rent" style="flex:1 1 120px;">월세<small>연 750만원 한도, 17% / 15%</small></label>
+                <input type="number" id="a-rent" placeholder="연간 월세(원)" min="0" step="10000" inputmode="numeric" style="flex:1 1 100%;margin-top:8px;">
+              </div>
+              <div class="check-item" style="flex-wrap:wrap;">
+                <input type="checkbox" id="c-donation">
+                <label for="c-donation" style="flex:1 1 120px;">기부금 (고향사랑 제외)<small>정치·종교·지정기부금, 15%</small></label>
+                <input type="number" id="a-donation" placeholder="연간 기부금(원)" min="0" step="10000" inputmode="numeric" style="flex:1 1 100%;margin-top:8px;">
+              </div>
+              <div class="check-item">
+                <input type="checkbox" id="c-isa">
+                <label for="c-isa">ISA 비과세 한도<small>이자·배당 200만원 비과세 (최대 30.8만원)</small></label>
+              </div>
+            </div>
+
+            <div class="result-card mt-16">
+              <h3>체크리스트 공제 내역</h3>
+              <div class="kv"><span>연금계좌</span><b id="c-out-pension">0원</b></div>
+              <div class="kv"><span>의료비</span><b id="c-out-medical">0원</b></div>
+              <div class="kv"><span>교육비</span><b id="c-out-education">0원</b></div>
+              <div class="kv"><span>월세</span><b id="c-out-rent">0원</b></div>
+              <div class="kv"><span>기부금</span><b id="c-out-donation">0원</b></div>
+              <div class="kv"><span>ISA 비과세 혜택</span><b id="c-out-isa">0원</b></div>
+              <div class="kv total"><span>세액공제 합계</span><b id="c-out-total">0원</b></div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="summary-card">
+            <h3>예상 절세·환급 요약</h3>
+            <div class="summary-total"><small>절세 효과 합계</small><span id="s-total">0원</span></div>
+            <div class="gauge"><i id="s-bar"></i></div>
+            <div class="gauge-label"><span>실부담</span><span id="s-net-label">0원</span></div>
+            <div class="kv mt-16"><span>고향사랑기부 절세</span><b id="s-donation">0원</b></div>
+            <div class="kv"><span>체크리스트 세액공제</span><b id="s-checklist">0원</b></div>
+            <div class="kv"><span>답례품 (별도 혜택)</span><b id="s-gift">0원</b></div>
+            <div class="kv total"><span>기부 실부담</span><b id="s-net">0원</b></div>
+            <p class="small text-muted" style="margin:14px 0 0;">세액공제는 ‘내야 할 세금’을 줄여 주는 금액입니다. 이미 낸 세금이 없다면 환급액은 0원이거나 결정세액 감소로 나타납니다.</p>
+            <a class="btn btn-primary mt-16" href="../salary/" style="width:100%;">월급 실수령액도 계산하기</a>
+          </div>
+          <div class="notice" style="margin-top:16px;"><span class="n-ico" aria-hidden="true">🔒</span><span>파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="guide">
+        <div class="prose">
+          <h2>고향사랑기부제, 계산이 특이한 이유</h2>
+          <p>고향사랑기부제는 개인이 자신의 주민등록상 주소지가 아닌 지방자치단체에 기부하면, 그 지자체가 답례품을 주고 국가가 세액공제로 보상하는 제도입니다. 2023년 1월에 시행되었고, 2026년 현재 개인 기준 연간 2,000만원까지 기부할 수 있습니다.</p>
+          <p>다른 기부금과 계산 방식이 다른 이유는 <strong>구간이 두 개</strong>이기 때문입니다. 10만원까지는 특별한 비율이 적용되고, 그 초과분은 다른 비율이 적용됩니다. 이 구조를 모르고 “기부금의 40%가 공제된다”고만 이해하면 10만원을 기부했을 때 실제 공제액(약 9만원)과 크게 어긋납니다.</p>
+
+          <h3>10만원까지 — 100/110</h3>
+          <p>기부금 10만원 이하 구간은 낸 금액의 <strong>100/110</strong>, 즉 약 90.909%가 세액공제됩니다. 10만원을 기부하면 90,909원을 돌려받는 셈이고, 실제 부담은 9,091원입니다. 여기에 답례품까지 받으므로 실질 부담은 거의 없어집니다.</p>
+          <h3>10만원 초과분 — 국세 40% + 지방세 4%</h3>
+          <p>10만원을 넘는 금액에는 <strong>국세 40%</strong>의 세액공제와, 그 국세 감면액의 10%에 해당하는 <strong>지방세 4%</strong> 감면이 함께 적용됩니다. 합쳐서 44%입니다. 예를 들어 30만원을 기부하면 10만원 구간에서 90,909원, 초과 20만원에서 88,000원이 공제되어 총 178,909원, 실부담은 121,091원이 됩니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">기부 금액별 절세 계산 예시</caption>
+              <thead><tr><th>기부금</th><th class="num">세액공제</th><th class="num">실부담</th><th class="num">답례품 한도</th></tr></thead>
+              <tbody>
+                <tr><td>10만원</td><td class="num">90,909원</td><td class="num">9,091원</td><td class="num">30,000원</td></tr>
+                <tr><td>20만원</td><td class="num">134,909원</td><td class="num">65,091원</td><td class="num">30,000원</td></tr>
+                <tr><td>30만원</td><td class="num">178,909원</td><td class="num">121,091원</td><td class="num">30,000원</td></tr>
+                <tr><td>50만원</td><td class="num">266,909원</td><td class="num">233,091원</td><td class="num">30,000원</td></tr>
+                <tr><td>100만원</td><td class="num">486,909원</td><td class="num">513,091원</td><td class="num">30,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small text-muted">답례품은 기부액의 30% 이내에서 최대 3만원 상당으로 정해져 있어, 10만원 이상 기부하면 대부분 3만원 한도에 걸립니다.</p>
+
+          <h3>답례품은 세액공제가 아닙니다</h3>
+          <p>답례품은 지자체가 제공하는 현물 혜택입니다. 세액공제액에 더해 “현금으로 돌려받는 금액”처럼 계산하면 안 됩니다. 계산기에서도 답례품을 별도 항목으로 표시하는 이유입니다. 지역 특산품, 관광 상품권, 기부금 영수증 등 종류가 다양하고, 일부 지자체는 답례품을 신청하지 않으면 제공하지 않습니다.</p>
+
+          <h2>연말정산 세액공제, 이것부터 확인하세요</h2>
+          <p>연말정산에서 환급액을 크게 바꾸는 항목은 정해져 있습니다. 아래 항목은 금액이 크고, 12월 안에 결정되는 것들이라 우선순위가 높습니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">주요 세액공제 항목과 공제율</caption>
+              <thead><tr><th>항목</th><th>공제율</th><th>한도·조건</th></tr></thead>
+              <tbody>
+                <tr><td>연금계좌 (연금저축·IRP)</td><td>15% / 12%</td><td>최대 900만원 (총급여 5,500만원 기준)</td></tr>
+                <tr><td>의료비</td><td>15%</td><td>총급여 3% 초과분, 난임 30%</td></tr>
+                <tr><td>교육비</td><td>15%</td><td>유치원·학교·학원 등 대상 항목만</td></tr>
+                <tr><td>월세</td><td>17% / 15%</td><td>연 750만원 한도, 총급여 7,000만원 이하</td></tr>
+                <tr><td>기부금</td><td>15%</td><td>1,000만원 초과분 30%</td></tr>
+                <tr><td>ISA</td><td>비과세</td><td>이자·배당 200만원 (서민형 400만원)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>놓치기 쉬운 포인트</h2>
+          <ul>
+            <li><strong>연금계좌는 12월 말까지 납입해야 합니다.</strong> 1월에 넣은 금액은 다음 해 공제로 넘어갑니다.</li>
+            <li><strong>월세는 계약서와 이체 내역이 필요합니다.</strong> 현금으로 냈다면 현금영수증을 받아 두세요.</li>
+            <li><strong>의료비는 총급여의 3%를 넘어야 합니다.</strong> 총급여 4,500만원이면 135만원을 넘는 부분부터 공제됩니다.</li>
+            <li><strong>고향사랑기부금 영수증은 자동 제출됩니다.</strong> 따로 챙기지 않아도 되지만, 기부자 명의가 본인인지 확인하세요.</li>
+            <li><strong>부양가족 공제는 한 사람만 받을 수 있습니다.</strong> 형제자매와 중복으로 신청하면 나중에 가산세가 붙을 수 있습니다.</li>
+          </ul>
+
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details><summary>고향사랑기부금은 얼마까지 기부할 수 있나요?</summary><div class="a">개인은 연간 2,000만원까지입니다. 다만 세액공제 혜택이 큰 구간은 10만원 안팎이므로, 절세 목적이라면 10만원을 여러 지자체에 나누어 기부하는 방식도 많이 씁니다.</div></details>
+            <details><summary>10만원을 기부하면 정말 9만원 넘게 돌려받나요?</summary><div class="a">세액공제액이 90,909원입니다. 다만 ‘내야 할 세금’이 그만큼 있어야 실제 환급으로 이어집니다. 결정세액이 0원이라면 공제할 세금이 없어 환급도 없습니다.</div></details>
+            <details><summary>답례품을 받으면 세금이 붙나요?</summary><div class="a">답례품은 기부에 대한 대가로 제공되는 것으로, 별도 소득세가 부과되지 않습니다. 다만 3만원을 초과하는 답례품은 제공할 수 없습니다.</div></details>
+            <details><summary>프리랜서도 고향사랑기부제 혜택을 받나요?</summary><div class="a">받을 수 있습니다. 근로소득이 아니어도 종합소득세 신고 시 세액공제로 반영됩니다. 5월 신고 때 기부금 영수증이 자동 반영됩니다.</div></details>
+            <details><summary>계산 결과와 홈택스 미리보기가 달라요.</summary><div class="a">이 계산기는 항목을 단순화한 추정치입니다. 부양가족, 기납부세액, 다른 소득 유무에 따라 실제 금액이 달라지므로 홈택스 ‘연말정산 미리보기’로 최종 확인하세요.</div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="../../assets/js/year-end-tax.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">끌</span>
+          <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+        </a>
+        <p>일상에서 바로 쓰는 무료 웹 도구 · 절세 계산기 · 일자리·지원금 정보 허브.<br>모든 도구의 파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>섹션</h4>
+        <ul>
+          <li><a href="../../tools/">웹 도구</a></li>
+          <li><a href="../../money/">절세·금융</a></li>
+          <li><a href="../../jobs/">일자리·지원금</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>끌림픽</h4>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용안내</a></li>
+          <li><a href="../../contact/">문의</a></li>
+          <li><a href="mailto:audwls4h@gmail.com">audwls4h@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 끌림픽 (KKEULLIM PICK). All rights reserved.</span>
+      <span class="meta"><span>최종 수정: 2026년 12월 17일 · 끌림픽 편집</span><span>문의: audwls4h@gmail.com</span></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

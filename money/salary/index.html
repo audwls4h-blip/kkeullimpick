@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월급 실수령액 계산기 — 4대보험·소득세, 프리랜서 3.3% | 끌림픽</title>
+<meta name="description" content="연봉이나 월급을 넣으면 국민연금·건강보험·장기요양·고용보험과 소득세·지방소득세를 뺀 실수령액을 계산합니다. 프리랜서 3.3% 모드 지원.">
+<meta name="google-adsense-account" content="ca-pub-9476340328436573">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="끌림픽 (KKEULLIM PICK)">
+<meta property="og:title" content="월급 실수령액 계산기 — 4대보험·소득세, 프리랜서 3.3% | 끌림픽">
+<meta property="og:description" content="연봉이나 월급을 넣으면 국민연금·건강보험·장기요양·고용보험과 소득세·지방소득세를 뺀 실수령액을 계산합니다. 프리랜서 3.3% 모드 지원.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9476340328436573" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="끌림픽 홈">
+      <span class="brand-mark" aria-hidden="true">끌</span>
+      <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+          <a href="../../">홈</a>
+          <a href="../../tools/">웹 도구</a>
+          <a href="../../money/" aria-current="page">절세·금융</a>
+          <a href="../../jobs/">일자리·지원금</a>
+          <a href="../../about/">소개</a>
+          <a href="../../contact/">문의</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치"><a href="../../">홈</a><span class="sep">/</span><a href="../">절세·금융</a><span class="sep">/</span><span>월급 실수령액 계산기</span></nav>
+      <h1 class="page-title">월급 실수령액·프리랜서 3.3% 계산기</h1>
+      <p class="page-desc">2026년 요율 기준. 4대보험과 소득세·지방소득세를 뺀 월 실수령액을 계산합니다.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:22px;">
+    <div class="container">
+      <div class="calc-grid">
+        <div class="tool-card mt-0">
+          <div class="field">
+            <span class="field-label">계산 방식</span>
+            <div class="seg" role="radiogroup" aria-label="계산 방식">
+              <label><input type="radio" name="mode" value="employee" checked><span>직장인 (4대보험)</span></label>
+              <label><input type="radio" name="mode" value="freelancer"><span>프리랜서 (3.3%)</span></label>
+            </div>
+          </div>
+
+          <div id="employee-fields">
+            <div class="field">
+              <span class="field-label">입력 기준</span>
+              <div class="seg" role="radiogroup" aria-label="입력 기준">
+                <label><input type="radio" name="basis" value="year" checked><span>연봉</span></label>
+                <label><input type="radio" name="basis" value="month"><span>월급</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pay" id="pay-label">연봉 (만원)</label>
+              <input type="number" id="pay" value="4500" min="0" step="100" inputmode="numeric">
+              <div class="btn-row mt-8">
+                <button class="btn btn-ghost small" type="button" data-pay="3000">3,000만원</button>
+                <button class="btn btn-ghost small" type="button" data-pay="4500">4,500만원</button>
+                <button class="btn btn-ghost small" type="button" data-pay="6000">6,000만원</button>
+                <button class="btn btn-ghost small" type="button" data-pay="8000">8,000만원</button>
+              </div>
+            </div>
+            <div class="field" style="max-width:320px;">
+              <label for="family">부양가족 수 (본인 포함)</label>
+              <input type="number" id="family" value="1" min="1" max="10" step="1" inputmode="numeric">
+              <p class="small text-muted mt-8">기본공제 1인당 연 150만원을 반영합니다. 배우자·자녀가 있으면 늘려 주세요.</p>
+            </div>
+          </div>
+
+          <div id="freelancer-fields" class="hidden">
+            <div class="field">
+              <label for="free-pay">월 소득 (만원, 세전)</label>
+              <input type="number" id="free-pay" value="300" min="0" step="10" inputmode="numeric">
+              <p class="small text-muted mt-8">3.3%(소득세 3% + 지방소득세 0.3%)를 원천징수한 금액을 계산합니다.</p>
+            </div>
+          </div>
+
+          <div class="result-card mt-16" id="detail-card">
+            <h3 id="detail-title">공제 내역 (월)</h3>
+            <div class="kv"><span>세전 월 급여</span><b id="r-gross">-</b></div>
+            <div id="employee-detail">
+              <div class="kv"><span>국민연금 (4.75%)</span><b id="r-nps">-</b></div>
+              <div class="kv"><span>건강보험 (3.595%)</span><b id="r-health">-</b></div>
+              <div class="kv"><span>장기요양 (건강보험료의 13.14%)</span><b id="r-ltc">-</b></div>
+              <div class="kv"><span>고용보험 (0.9%)</span><b id="r-emp">-</b></div>
+              <div class="kv"><span>소득세</span><b id="r-tax">-</b></div>
+              <div class="kv"><span>지방소득세 (소득세의 10%)</span><b id="r-local">-</b></div>
+            </div>
+            <div id="freelancer-detail" class="hidden">
+              <div class="kv"><span>소득세 (3%)</span><b id="r-free-tax">-</b></div>
+              <div class="kv"><span>지방소득세 (0.3%)</span><b id="r-free-local">-</b></div>
+            </div>
+            <div class="kv"><span>공제 합계</span><b id="r-deduct">-</b></div>
+            <div class="kv total"><span>월 실수령액</span><b id="r-net">-</b></div>
+          </div>
+
+          <div class="notice"><span class="n-ico" aria-hidden="true">🔒</span><span>파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. 급여 정보는 어디에도 저장되지 않습니다.</span></div>
+        </div>
+
+        <aside>
+          <div class="summary-card">
+            <h3>실수령액 요약</h3>
+            <div class="summary-total"><small>월 실수령액</small><span id="s-net">0원</span></div>
+            <div class="gauge"><i id="s-bar"></i></div>
+            <div class="gauge-label"><span>공제율</span><span id="s-rate">0%</span></div>
+            <div class="kv mt-16"><span>연 실수령액 (×12)</span><b id="s-year">0원</b></div>
+            <div class="kv"><span>월 공제 합계</span><b id="s-deduct">0원</b></div>
+            <div class="kv"><span>연봉 환산</span><b id="s-annual">0원</b></div>
+            <p class="small text-muted" style="margin:14px 0 0;">비과세 식대, 부양가족, 회사별 정산 방식에 따라 실제 급여명세서와 차이가 날 수 있습니다.</p>
+            <a class="btn btn-primary mt-16" href="../year-end-tax/" style="width:100%;">연말정산 절세액도 계산하기</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="guide">
+        <div class="prose">
+          <h2>실수령액은 어떻게 계산될까</h2>
+          <p>급여명세서의 ‘실수령액’은 세전 급여에서 네 가지 사회보험료와 세금을 뺀 금액입니다. 문제는 항목마다 계산 기준이 다르다는 점입니다. 국민연금은 기준소득월액, 건강보험은 보수월액, 장기요양은 건강보험료, 소득세는 연간 소득을 기준으로 계산합니다. 그래서 요율만 외워서는 명세서의 숫자를 설명하기 어렵습니다.</p>
+
+          <h3>1단계 — 4대보험 (근로자 부담분)</h3>
+          <p>2026년 근로자 부담률은 국민연금 4.75%, 건강보험 3.595%, 고용보험 0.9%이고, 장기요양보험료는 건강보험료의 13.14%입니다. 네 가지를 더하면 보수의 약 9.7%가 매달 빠져나갑니다. 월 보수 300만원이면 약 29만원입니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">2026년 4대보험 근로자 부담률</caption>
+              <thead><tr><th>보험</th><th class="num">근로자 부담</th><th>계산 기준</th></tr></thead>
+              <tbody>
+                <tr><td>국민연금</td><td class="num">4.75%</td><td>기준소득월액 (상한 659만원)</td></tr>
+                <tr><td>건강보험</td><td class="num">3.595%</td><td>보수월액</td></tr>
+                <tr><td>장기요양</td><td class="num">건강보험료의 13.14%</td><td>건강보험료</td></tr>
+                <tr><td>고용보험</td><td class="num">0.9%</td><td>보수월액 (실업급여분)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>눈여겨볼 점은 <strong>국민연금에 상한</strong>이 있다는 것입니다. 2026년 7월부터 적용되는 기준소득월액 상한은 659만원이라, 월급이 800만원이어도 국민연금은 659만원의 4.75%인 313,020원까지만 냅니다. 그래서 고소득자는 급여 대비 4대보험 부담률이 조금 낮아집니다.</p>
+
+          <h3>2단계 — 소득세와 지방소득세</h3>
+          <p>소득세는 매달 ‘간이세액표’로 원천징수하고, 연말정산에서 실제 세액과 차액을 정산합니다. 이 계산기는 연간 소득으로 과세표준을 구해 세율을 적용하는 방식으로 추정합니다. 근로소득공제, 기본공제(1인당 150만원), 국민연금 보험료 공제, 표준세액공제, 근로소득세액공제를 반영합니다.</p>
+          <p>지방소득세는 소득세의 10%입니다. 소득세가 10만원이면 지방소득세는 1만원이 함께 빠집니다. 연말정산에서도 같은 비율로 정산되므로, 환급액을 계산할 때도 소득세와 지방소득세를 함께 봐야 합니다.</p>
+
+          <h3>3단계 — 프리랜서 3.3%</h3>
+          <p>프리랜서·사업소득자는 회사가 4대보험을 떼지 않고, 지급액의 3.3%(소득세 3% + 지방소득세 0.3%)를 원천징수합니다. 월 300만원을 받으면 9만 9천원이 빠지고 290만 1천원을 받습니다. 다만 이는 ‘미리 낸 세금’이라, 다음 해 5월 종합소득세 신고에서 실제 세액과 비교해 환급 또는 추가 납부가 발생합니다.</p>
+          <p>또 하나, 프리랜서는 4대보험에서 빠지는 대신 지역가입자로 건강보험료를 따로 내야 합니다. 소득이 잡히면 건보료 고지서가 오므로, 실수령액을 계산할 때 이 부분을 함께 고려해야 실제 생활비가 맞습니다.</p>
+
+          <h2>명세서와 계산이 다른 이유</h2>
+          <ul>
+            <li><strong>비과세 식대</strong> — 월 20만원까지 비과세라 보험료·세금 기준 금액에서 빠집니다.</li>
+            <li><strong>보수월액은 전년도 기준</strong> — 건강보험은 전년도 보수총액으로 정한 금액을 4월부터 적용하고, 다음 해 4월에 정산합니다.</li>
+            <li><strong>부양가족</strong> — 배우자·자녀·부모를 등록하면 원천징수 세액이 줄어듭니다.</li>
+            <li><strong>상여·수당</strong> — 매달 금액이 다르면 보험료와 세금도 달라집니다.</li>
+            <li><strong>회사별 정산</strong> — 10원 미만 절사 방식, 수당 포함 여부가 회사마다 다릅니다.</li>
+          </ul>
+
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details><summary>연봉 4,500만원이면 월 실수령액이 얼마인가요?</summary><div class="a">부양가족 1명 기준으로 약 316만원 안팎입니다. 4대보험이 약 36만원, 소득세·지방소득세가 약 23만원 수준입니다. 식대 비과세나 상여 구조에 따라 달라집니다.</div></details>
+            <details><summary>프리랜서 3.3%는 왜 떼나요?</summary><div class="a">소득이 있는 곳에서 세금을 미리 걷는 원천징수 제도입니다. 3%는 소득세, 0.3%는 지방소득세이며, 5월 종합소득세 신고에서 실제 세액과 정산합니다.</div></details>
+            <details><summary>국민연금 상한이 왜 있나요?</summary><div class="a">국민연금은 소득 상한(2026년 7월~2027년 6월 659만원)까지만 보험료를 부과합니다. 고소득자의 노후 급여가 과도하게 커지는 것을 막기 위한 장치입니다.</div></details>
+            <details><summary>계산 결과가 급여명세서와 10만원 넘게 차이 납니다.</summary><div class="a">비과세 항목, 부양가족 등록 수, 상여금 포함 여부를 확인해 보세요. 회사가 전년도 기준 보수월액으로 보험료를 계산하는 경우에도 차이가 납니다.</div></details>
+            <details><summary>아르바이트·단기 근로도 계산할 수 있나요?</summary><div class="a">됩니다. 월급 기준으로 입력하면 되고, 주 15시간 미만 초단시간 근로자는 고용보험이 적용되지 않을 수 있습니다.</div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="../../assets/js/salary.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">끌</span>
+          <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+        </a>
+        <p>일상에서 바로 쓰는 무료 웹 도구 · 절세 계산기 · 일자리·지원금 정보 허브.<br>모든 도구의 파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>섹션</h4>
+        <ul>
+          <li><a href="../../tools/">웹 도구</a></li>
+          <li><a href="../../money/">절세·금융</a></li>
+          <li><a href="../../jobs/">일자리·지원금</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>끌림픽</h4>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용안내</a></li>
+          <li><a href="../../contact/">문의</a></li>
+          <li><a href="mailto:audwls4h@gmail.com">audwls4h@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 끌림픽 (KKEULLIM PICK). All rights reserved.</span>
+      <span class="meta"><span>최종 수정: 2026년 12월 17일 · 끌림픽 편집</span><span>문의: audwls4h@gmail.com</span></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 용량 줄이기·리사이저 — 화질·크기 조절 | 끌림픽</title>
+<meta name="description" content="최대 가로·세로 픽셀과 품질을 조절해 이미지 용량을 줄입니다. 압축률과 결과 용량을 바로 확인하고 다운로드하세요.">
+<meta name="google-adsense-account" content="ca-pub-9476340328436573">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="끌림픽 (KKEULLIM PICK)">
+<meta property="og:title" content="이미지 용량 줄이기·리사이저 — 화질·크기 조절 | 끌림픽">
+<meta property="og:description" content="최대 가로·세로 픽셀과 품질을 조절해 이미지 용량을 줄입니다. 압축률과 결과 용량을 바로 확인하고 다운로드하세요.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9476340328436573" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="끌림픽 홈">
+      <span class="brand-mark" aria-hidden="true">끌</span>
+      <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+          <a href="../../">홈</a>
+          <a href="../../tools/" aria-current="page">웹 도구</a>
+          <a href="../../money/">절세·금융</a>
+          <a href="../../jobs/">일자리·지원금</a>
+          <a href="../../about/">소개</a>
+          <a href="../../contact/">문의</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치"><a href="../../">홈</a><span class="sep">/</span><a href="../">웹 도구</a><span class="sep">/</span><span>이미지 용량 줄이기·리사이저</span></nav>
+      <h1 class="page-title">이미지 용량 줄이기·리사이저</h1>
+      <p class="page-desc">최대 가로·세로 픽셀과 품질을 정하면 이미지를 다시 그려 용량을 줄입니다. 결과 용량과 압축률을 바로 확인하세요.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:22px;">
+    <div class="container">
+      <div class="tool-card">
+        <div class="tool-grid">
+          <div>
+            <label class="dropzone" id="dropzone" for="file-input">
+              <span class="dz-icon" aria-hidden="true">📉</span>
+              <strong>줄일 이미지를 끌어다 놓거나 클릭해서 선택</strong>
+              <span>PNG · JPG · WebP · 원본은 그대로 두고 사본을 만듭니다</span>
+              <input type="file" id="file-input" accept="image/*">
+            </label>
+
+            <div class="check-grid mt-16">
+              <div class="field">
+                <label for="max-width">최대 가로 (px)</label>
+                <input type="number" id="max-width" value="1200" min="16" max="10000" step="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="max-height">최대 세로 (px)</label>
+                <input type="number" id="max-height" value="1200" min="16" max="10000" step="1" inputmode="numeric">
+              </div>
+            </div>
+            <p class="small text-muted mt-0" style="margin-top:-6px;">비율은 자동으로 유지됩니다. 원본이 지정한 값보다 작으면 확대하지 않습니다.</p>
+
+            <div class="field mt-16">
+              <span class="field-label">저장 형식</span>
+              <div class="seg" role="radiogroup" aria-label="저장 형식">
+                <label><input type="radio" name="format" value="image/jpeg" checked><span>JPG</span></label>
+                <label><input type="radio" name="format" value="image/webp"><span>WebP</span></label>
+                <label><input type="radio" name="format" value="image/png"><span>PNG</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">품질 <span class="hint" id="quality-hint">(JPG·WebP에 적용 · 낮출수록 용량 감소)</span></span>
+              <div class="range-row">
+                <input type="range" id="quality" min="0.2" max="1" step="0.01" value="0.75" aria-label="품질">
+                <output id="quality-out" for="quality">75%</output>
+              </div>
+            </div>
+
+            <div class="btn-row mt-16">
+              <button class="btn btn-primary" id="compress-btn" type="button" disabled>압축하기</button>
+              <button class="btn btn-ghost" id="reset-btn" type="button">초기화</button>
+            </div>
+            <p class="small text-muted mt-8" id="status" role="status">이미지를 선택하면 압축 준비가 됩니다.</p>
+          </div>
+
+          <div>
+            <div class="preview-box" id="preview">
+              <div class="placeholder">선택한 이미지가<br>여기에 표시됩니다</div>
+            </div>
+            <div class="result-card mt-16">
+              <h3>압축 결과</h3>
+              <div class="kv"><span>원본 용량</span><b id="src-size">-</b></div>
+              <div class="kv"><span>원본 해상도</span><b id="src-dims">-</b></div>
+              <div class="kv"><span>결과 해상도</span><b id="dst-dims">-</b></div>
+              <div class="kv"><span>결과 용량</span><b id="dst-size">-</b></div>
+              <div class="kv total"><span>압축률</span><b id="ratio">-</b></div>
+            </div>
+            <a class="btn btn-soft mt-16" id="download-link" style="width:100%;display:none;" download>압축 파일 다운로드</a>
+          </div>
+        </div>
+
+        <div class="notice"><span class="n-ico" aria-hidden="true">🔒</span><span>파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. 원본 파일은 수정되지 않습니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="guide">
+        <div class="prose">
+          <h2>사용법 4단계</h2>
+          <div class="steps">
+            <div class="step"><span class="num">1</span><b>이미지 선택</b><p>점선 상자에 사진을 끌어다 놓거나 클릭해 고릅니다.</p></div>
+            <div class="step"><span class="num">2</span><b>최대 크기 입력</b><p>제출처가 정한 가로·세로 제한을 넣습니다. 모르면 1200px로 시작하세요.</p></div>
+            <div class="step"><span class="num">3</span><b>품질 조절</b><p>75%에서 시작해 결과 용량을 보며 5%씩 올리거나 내립니다.</p></div>
+            <div class="step"><span class="num">4</span><b>결과 저장</b><p>압축률을 확인하고 다운로드합니다. 목표 용량보다 크면 품질을 더 낮춥니다.</p></div>
+          </div>
+
+          <h2>이미지 용량은 왜 커질까</h2>
+          <p>사진 한 장의 용량은 <strong>픽셀 수 × 픽셀당 정보량</strong>으로 결정됩니다. 가로·세로를 절반으로 줄이면 픽셀 수는 4분의 1이 되므로, 같은 품질에서 용량도 크게 줄어듭니다. 반대로 형식만 바꾸는 것은 픽셀 수를 그대로 두기 때문에, 해상도가 큰 사진에서는 효과가 제한적입니다.</p>
+          <h3>해상도를 줄이는 것이 가장 확실합니다</h3>
+          <p>블로그 본문에 들어가는 이미지는 가로 800~1200px이면 충분하고, 썸네일은 400px 안팎이면 됩니다. 스마트폰으로 찍은 사진은 보통 3000~4000px이므로, 그대로 올리면 페이지 로딩이 느려지고 저장 공간도 낭비됩니다. 이 도구는 지정한 최대치에 맞춰 비율을 유지한 채 다시 그립니다.</p>
+          <h3>품질은 ‘눈으로 구분되는 선’까지만 낮추세요</h3>
+          <p>손실 압축은 품질 값을 낮출수록 세부 정보를 버립니다. 75~85% 구간은 웹에서 보기에 거의 차이가 없으면서 용량은 절반 이하로 줄어드는 경우가 많습니다. 50% 아래로 내려가면 하늘 그라데이션이 띠처럼 갈라지거나 글자 주변이 뭉개질 수 있습니다.</p>
+          <h3>PNG를 JPG로 바꾸면 큰 폭으로 줄어듭니다</h3>
+          <p>스크린샷이나 PNG 사진은 무손실이라 용량이 큽니다. 사진이라면 JPG나 WebP로 저장하는 것만으로도 절반 이하가 됩니다. 다만 로고·도표·투명 배경이 있는 이미지는 JPG로 바꾸면 경계가 흐려지고 배경이 흰색으로 채워지므로 PNG를 유지하는 편이 좋습니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">용도별 권장 설정</caption>
+              <thead><tr><th>용도</th><th>최대 크기</th><th>품질</th><th>형식</th></tr></thead>
+              <tbody>
+                <tr><td>채용·관공서 사진</td><td>가로 1,000~1,500px</td><td>80~85%</td><td>JPG</td></tr>
+                <tr><td>블로그 본문 이미지</td><td>가로 800~1,200px</td><td>75~85%</td><td>WebP 또는 JPG</td></tr>
+                <tr><td>썸네일·아이콘</td><td>가로 300~600px</td><td>80%</td><td>PNG 또는 WebP</td></tr>
+                <tr><td>메일 첨부</td><td>가로 1,200px</td><td>75%</td><td>JPG</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>활용 팁</h2>
+          <ul>
+            <li><strong>목표 용량이 정해져 있다면 반복해서 조절하세요.</strong> 결과 용량이 제한을 넘으면 품질을 5% 낮추고 다시 압축합니다. 두세 번이면 맞습니다.</li>
+            <li><strong>작은 이미지를 억지로 늘리지 않습니다.</strong> 원본이 지정 크기보다 작으면 그대로 유지되므로 화질 손실이 없습니다.</li>
+            <li><strong>여러 장을 올릴 때는 같은 설정을 유지하세요.</strong> 사진마다 품질이 다르면 페이지에서 이질감이 납니다.</li>
+            <li><strong>인쇄용은 이 도구를 쓰지 마세요.</strong> 인쇄는 300dpi 해상도가 필요합니다. 화면용으로 줄인 파일을 인쇄하면 흐리게 나옵니다.</li>
+          </ul>
+
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details><summary>원본 파일이 바뀌나요?</summary><div class="a">아니요. 원본은 그대로 두고 브라우저 메모리에서 새 이미지를 만들어 내려받는 방식입니다. 원본 파일은 손상되지 않습니다.</div></details>
+            <details><summary>JPG로 저장했더니 투명 배경이 하얗게 나와요.</summary><div class="a">JPG는 투명을 지원하지 않아 투명 영역이 흰색으로 채워집니다. 투명 배경이 필요하면 형식을 PNG나 WebP로 선택하세요.</div></details>
+            <details><summary>압축률이 마이너스로 나옵니다.</summary><div class="a">원본이 이미 작고 품질이 높아 결과 파일이 더 커진 경우입니다. 품질을 낮추거나 PNG에서 JPG로 형식을 바꾸면 대부분 해결됩니다.</div></details>
+            <details><summary>한 번에 여러 장을 처리할 수 있나요?</summary><div class="a">한 장씩 처리합니다. 같은 설정으로 여러 장을 줄일 때는 설정을 그대로 두고 파일만 바꿔 반복하면 됩니다.</div></details>
+            <details><summary>휴대폰 사진도 되나요?</summary><div class="a">됩니다. 다만 아주 큰 사진은 처리에 몇 초 걸릴 수 있고, 저장 위치는 휴대폰의 다운로드 폴더나 사진 앱입니다.</div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="../../assets/js/image-compressor.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">끌</span>
+          <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+        </a>
+        <p>일상에서 바로 쓰는 무료 웹 도구 · 절세 계산기 · 일자리·지원금 정보 허브.<br>모든 도구의 파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>섹션</h4>
+        <ul>
+          <li><a href="../../tools/">웹 도구</a></li>
+          <li><a href="../../money/">절세·금융</a></li>
+          <li><a href="../../jobs/">일자리·지원금</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>끌림픽</h4>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용안내</a></li>
+          <li><a href="../../contact/">문의</a></li>
+          <li><a href="mailto:audwls4h@gmail.com">audwls4h@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 끌림픽 (KKEULLIM PICK). All rights reserved.</span>
+      <span class="meta"><span>최종 수정: 2026년 12월 17일 · 끌림픽 편집</span><span>문의: audwls4h@gmail.com</span></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

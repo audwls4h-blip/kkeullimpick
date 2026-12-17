@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 포맷 변환기 — PNG·JPG·WebP 무료 변환 | 끌림픽</title>
+<meta name="description" content="PNG·JPG·WebP 이미지를 서버 전송 없이 브라우저에서 바로 변환합니다. 품질 조절, 변환 전후 용량 비교, 즉시 다운로드.">
+<meta name="google-adsense-account" content="ca-pub-9476340328436573">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="끌림픽 (KKEULLIM PICK)">
+<meta property="og:title" content="이미지 포맷 변환기 — PNG·JPG·WebP 무료 변환 | 끌림픽">
+<meta property="og:description" content="PNG·JPG·WebP 이미지를 서버 전송 없이 브라우저에서 바로 변환합니다. 품질 조절, 변환 전후 용량 비교, 즉시 다운로드.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9476340328436573" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="끌림픽 홈">
+      <span class="brand-mark" aria-hidden="true">끌</span>
+      <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+          <a href="../../">홈</a>
+          <a href="../../tools/" aria-current="page">웹 도구</a>
+          <a href="../../money/">절세·금융</a>
+          <a href="../../jobs/">일자리·지원금</a>
+          <a href="../../about/">소개</a>
+          <a href="../../contact/">문의</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치"><a href="../../">홈</a><span class="sep">/</span><a href="../">웹 도구</a><span class="sep">/</span><span>이미지 포맷 변환기</span></nav>
+      <h1 class="page-title">이미지 포맷 변환기</h1>
+      <p class="page-desc">PNG·JPG·WebP를 서로 바꿉니다. 이미지를 고르고 형식과 품질을 정하면 바로 내려받을 수 있습니다.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:22px;">
+    <div class="container">
+      <div class="tool-card">
+        <div class="tool-grid">
+          <div>
+            <label class="dropzone" id="dropzone" for="file-input">
+              <span class="dz-icon" aria-hidden="true">🖼️</span>
+              <strong>이미지를 끌어다 놓거나 클릭해서 선택</strong>
+              <span>PNG · JPG · WebP · GIF(첫 프레임) · 최대 권장 20MB</span>
+              <input type="file" id="file-input" accept="image/*">
+            </label>
+
+            <div class="field mt-16">
+              <span class="field-label">변환할 형식</span>
+              <div class="seg" role="radiogroup" aria-label="변환할 형식">
+                <label><input type="radio" name="format" value="image/jpeg" checked><span>JPG</span></label>
+                <label><input type="radio" name="format" value="image/png"><span>PNG</span></label>
+                <label><input type="radio" name="format" value="image/webp"><span>WebP</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">품질 <span class="hint" id="quality-hint">(JPG·WebP에 적용, 0.9 권장)</span></span>
+              <div class="range-row">
+                <input type="range" id="quality" min="0.3" max="1" step="0.01" value="0.9" aria-label="품질">
+                <output id="quality-out" for="quality">90%</output>
+              </div>
+            </div>
+
+            <div class="btn-row mt-16">
+              <button class="btn btn-primary" id="convert-btn" type="button" disabled>변환하기</button>
+              <button class="btn btn-ghost" id="reset-btn" type="button">초기화</button>
+            </div>
+            <p class="small text-muted mt-8" id="status" role="status">이미지를 선택하면 변환 준비가 됩니다.</p>
+          </div>
+
+          <div>
+            <div class="preview-box" id="preview">
+              <div class="placeholder">선택한 이미지가<br>여기에 표시됩니다</div>
+            </div>
+            <div class="result-card mt-16">
+              <h3>변환 정보</h3>
+              <div class="kv"><span>원본 형식</span><b id="src-format">-</b></div>
+              <div class="kv"><span>원본 크기</span><b id="src-size">-</b></div>
+              <div class="kv"><span>원본 해상도</span><b id="src-dims">-</b></div>
+              <div class="kv"><span>변환 후 형식</span><b id="dst-format">-</b></div>
+              <div class="kv"><span>변환 후 용량</span><b id="dst-size">-</b></div>
+              <div class="kv total"><span>용량 변화</span><b id="size-delta">-</b></div>
+            </div>
+            <a class="btn btn-soft mt-16" id="download-link" style="width:100%;display:none;" download>변환 파일 다운로드</a>
+          </div>
+        </div>
+
+        <div class="notice"><span class="n-ico" aria-hidden="true">🔒</span><span>파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. 선택한 이미지는 이 탭을 닫으면 사라집니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="guide">
+        <div class="prose">
+          <h2>사용법 4단계</h2>
+          <div class="steps">
+            <div class="step"><span class="num">1</span><b>이미지 선택</b><p>점선 상자를 클릭하거나 사진을 끌어다 놓습니다. 여러 장이 아니라 한 장씩 변환합니다.</p></div>
+            <div class="step"><span class="num">2</span><b>형식 선택</b><p>JPG·PNG·WebP 중 필요한 형식을 고릅니다. 기본값은 가장 호환성이 좋은 JPG입니다.</p></div>
+            <div class="step"><span class="num">3</span><b>품질 조절</b><p>슬라이더를 움직여 화질과 용량의 균형을 잡습니다. 웹·블로그는 85~90%면 충분합니다.</p></div>
+            <div class="step"><span class="num">4</span><b>다운로드</b><p>‘변환하기’를 누르고 용량 변화를 확인한 뒤 다운로드 버튼으로 저장합니다.</p></div>
+          </div>
+
+          <h2>포맷 변환은 무엇을 하는 걸까</h2>
+          <p>이미지 파일은 “픽셀을 어떻게 저장할지”를 정한 규칙을 따릅니다. 형식을 바꾼다는 것은 이미 열린 그림을 캔버스에 다시 그린 뒤, 다른 규칙으로 새로 저장한다는 뜻입니다. 이때 그림 자체는 거의 그대로지만, 저장 방식이 달라지면서 용량과 표현 가능한 색이 바뀝니다.</p>
+          <h3>JPG — 사진에 강하고 용량이 작다</h3>
+          <p>JPG는 화질 손실을 감수하고 용량을 줄이는 압축 방식입니다. 사람이 구분하기 어려운 미세한 색 변화를 버리기 때문에 사진에서는 저장 효율이 뛰어납니다. 대신 투명 배경을 지원하지 않아, PNG의 투명 영역을 JPG로 바꾸면 그 부분이 흰색(또는 지정한 배경색)으로 채워집니다. 글자나 선이 많은 이미지는 경계에 얼룩이 생길 수 있습니다.</p>
+          <h3>PNG — 투명 배경과 무손실</h3>
+          <p>PNG는 원본을 그대로 보존하는 무손실 형식입니다. 로고, 스크린샷, 도표처럼 경계가 또렷한 이미지에 적합하고 투명 배경을 유지합니다. 대신 사진을 PNG로 저장하면 용량이 몇 배로 커질 수 있고, 품질 슬라이더가 적용되지 않습니다. 이 변환기에서 PNG를 고르면 품질 값은 무시됩니다.</p>
+          <h3>WebP — 웹을 위한 균형형</h3>
+          <p>WebP는 손실·무손실을 모두 지원하고, 같은 화질에서 JPG보다 용량이 작은 경우가 많습니다. 최신 브라우저는 모두 지원하지만, 오래된 프로그램이나 일부 문서 편집기에서는 열리지 않을 수 있습니다. 블로그·쇼핑몰 상세페이지처럼 웹에 올리는 용도라면 WebP가 유리하고, 메일 첨부나 문서 제출용이라면 JPG가 안전합니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">형식별 특징 비교</caption>
+              <thead><tr><th>형식</th><th>투명 배경</th><th>압축 방식</th><th>잘 맞는 용도</th></tr></thead>
+              <tbody>
+                <tr><td>JPG</td><td>지원 안 함</td><td>손실</td><td>사진, 채용·관공서 제출</td></tr>
+                <tr><td>PNG</td><td>지원</td><td>무손실</td><td>로고, 스크린샷, 도표</td></tr>
+                <tr><td>WebP</td><td>지원</td><td>손실·무손실</td><td>웹 페이지, 블로그 대표 이미지</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>활용 팁</h2>
+          <ul>
+            <li><strong>제출처가 형식을 지정하면 그 형식만 쓰세요.</strong> 공공기관·채용 사이트는 JPG만 받는 경우가 많습니다. PNG로 올리면 반려될 수 있습니다.</li>
+            <li><strong>투명 배경은 미리 확인하세요.</strong> PNG에서 JPG로 바꾸면 투명 영역이 사라집니다. 꼭 필요하면 PNG나 WebP를 유지하세요.</li>
+            <li><strong>품질 100%는 대부분 손해입니다.</strong> 90%와 100%는 눈으로 구분하기 어려운데 용량 차이는 큽니다. 웹용은 85~90%로 충분합니다.</li>
+            <li><strong>용량 제한이 빡빡하면 리사이저를 함께 쓰세요.</strong> 형식만 바꿔서 부족하면 <a class="text-link" href="../image-compressor/">이미지 용량 줄이기</a>에서 해상도를 낮추는 편이 효과적입니다.</li>
+            <li><strong>원본은 보관하세요.</strong> 손실 압축은 되돌릴 수 없습니다. 중요한 사진은 원본을 남기고 사본을 변환하세요.</li>
+          </ul>
+
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details><summary>여러 장을 한 번에 변환할 수 있나요?</summary><div class="a">한 번에 한 장씩 처리합니다. 여러 장이라면 같은 과정을 반복하면 되고, 각 파일은 선택 즉시 브라우저에서 처리되므로 대기 시간이 거의 없습니다.</div></details>
+            <details><summary>화질이 눈에 띄게 나빠졌어요.</summary><div class="a">품질 값을 0.9 이상으로 올려 다시 변환해 보세요. JPG는 저장할 때마다 손실이 누적되므로, 이미 여러 번 저장된 파일이라면 원본에서 한 번만 변환하는 것이 좋습니다.</div></details>
+            <details><summary>아이폰 HEIC 파일도 되나요?</summary><div class="a">브라우저가 HEIC를 직접 열 수 있는 환경(사파리 최신 버전 등)에서만 변환됩니다. 열리지 않으면 아이폰 설정에서 ‘높은 호환성’으로 촬영하거나, 사진 앱에서 JPG로 내보낸 뒤 사용하세요.</div></details>
+            <details><summary>변환한 파일이 어디에 저장되나요?</summary><div class="a">다운로드 버튼을 누르면 브라우저의 기본 다운로드 폴더에 저장됩니다. 서버에는 아무것도 남지 않습니다.</div></details>
+            <details><summary>파일 크기 제한이 있나요?</summary><div class="a">도구 자체에는 제한을 두지 않았지만, 20MB를 넘는 이미지는 기기 성능에 따라 처리 시간이 길어질 수 있습니다. 아주 큰 이미지는 먼저 리사이저로 줄인 뒤 변환하는 편이 빠릅니다.</div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="../../assets/js/image-converter.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">끌</span>
+          <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+        </a>
+        <p>일상에서 바로 쓰는 무료 웹 도구 · 절세 계산기 · 일자리·지원금 정보 허브.<br>모든 도구의 파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>섹션</h4>
+        <ul>
+          <li><a href="../../tools/">웹 도구</a></li>
+          <li><a href="../../money/">절세·금융</a></li>
+          <li><a href="../../jobs/">일자리·지원금</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>끌림픽</h4>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용안내</a></li>
+          <li><a href="../../contact/">문의</a></li>
+          <li><a href="mailto:audwls4h@gmail.com">audwls4h@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 끌림픽 (KKEULLIM PICK). All rights reserved.</span>
+      <span class="meta"><span>최종 수정: 2026년 12월 17일 · 끌림픽 편집</span><span>문의: audwls4h@gmail.com</span></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

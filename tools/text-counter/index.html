@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기 — 공백 포함·제외, 바이트, 단어수 | 끌림픽</title>
+<meta name="description" content="공백 포함·제외 글자수, 단어수, 줄수, UTF-8 바이트수를 입력 즉시 계산합니다. 자기소개서·블로그 원고 길이 확인에 유용합니다.">
+<meta name="google-adsense-account" content="ca-pub-9476340328436573">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="끌림픽 (KKEULLIM PICK)">
+<meta property="og:title" content="글자수 세기 — 공백 포함·제외, 바이트, 단어수 | 끌림픽">
+<meta property="og:description" content="공백 포함·제외 글자수, 단어수, 줄수, UTF-8 바이트수를 입력 즉시 계산합니다. 자기소개서·블로그 원고 길이 확인에 유용합니다.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9476340328436573" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="끌림픽 홈">
+      <span class="brand-mark" aria-hidden="true">끌</span>
+      <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+          <a href="../../">홈</a>
+          <a href="../../tools/" aria-current="page">웹 도구</a>
+          <a href="../../money/">절세·금융</a>
+          <a href="../../jobs/">일자리·지원금</a>
+          <a href="../../about/">소개</a>
+          <a href="../../contact/">문의</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치"><a href="../../">홈</a><span class="sep">/</span><a href="../">웹 도구</a><span class="sep">/</span><span>글자수 세기</span></nav>
+      <h1 class="page-title">글자수 세기</h1>
+      <p class="page-desc">공백 포함·제외 글자수, 단어수, 줄수, UTF-8 바이트수를 입력하는 즉시 계산합니다.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:22px;">
+    <div class="container">
+      <div class="tool-card">
+        <div class="tool-grid">
+          <div>
+            <div class="field">
+              <label for="content">내용을 입력하거나 붙여넣기</label>
+              <textarea id="content" placeholder="자기소개서, 블로그 원고, 안내 문구 등을 붙여넣어 보세요." spellcheck="false" style="min-height:260px;"></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-soft" id="copy-btn" type="button">텍스트 복사</button>
+              <button class="btn btn-ghost" id="clear-btn" type="button">지우기</button>
+            </div>
+            <p class="small text-muted mt-8" id="status" role="status">입력과 동시에 아래 숫자가 갱신됩니다.</p>
+          </div>
+
+          <div>
+            <div class="stat-cards">
+              <div class="stat-card"><span>공백 포함</span><b id="with-space">0</b></div>
+              <div class="stat-card"><span>공백 제외</span><b id="no-space">0</b></div>
+              <div class="stat-card"><span>단어수</span><b id="words">0</b></div>
+              <div class="stat-card"><span>줄수</span><b id="lines">0</b></div>
+            </div>
+            <div class="result-card mt-16">
+              <h3>바이트·읽기 시간</h3>
+              <div class="kv"><span>UTF-8 바이트</span><b id="bytes">0 B</b></div>
+              <div class="kv"><span>한글 글자수</span><b id="korean">0</b></div>
+              <div class="kv"><span>읽는 데 걸리는 시간</span><b id="read-time">0초</b></div>
+              <div class="kv total"><span>자기소개서 1,000자 기준</span><b id="progress">0%</b></div>
+              <div class="gauge"><i id="gauge-bar"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice"><span class="n-ico" aria-hidden="true">🔒</span><span>파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. 붙여넣은 문장은 어디에도 저장되지 않습니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="guide">
+        <div class="prose">
+          <h2>사용법 4단계</h2>
+          <div class="steps">
+            <div class="step"><span class="num">1</span><b>텍스트 붙여넣기</b><p>작성 중인 원고나 지원서 내용을 상자에 넣습니다.</p></div>
+            <div class="step"><span class="num">2</span><b>숫자 확인</b><p>공백 포함·제외, 단어수, 줄수가 오른쪽에 바로 표시됩니다.</p></div>
+            <div class="step"><span class="num">3</span><b>기준 맞추기</b><p>제출처가 공백 포함인지, 바이트 기준인지 확인하고 분량을 조절합니다.</p></div>
+            <div class="step"><span class="num">4</span><b>복사해서 사용</b><p>‘텍스트 복사’로 원문을 그대로 복사해 제출처에 붙여넣습니다.</p></div>
+          </div>
+
+          <h2>글자수를 세는 기준은 세 가지입니다</h2>
+          <p>“1,000자 이내”라는 조건을 봤을 때, 무엇을 세는지에 따라 실제 분량은 크게 달라집니다. 채용 사이트마다 기준이 다르기 때문에 같은 원고도 어느 사이트에서는 통과하고 다른 곳에서는 초과가 됩니다.</p>
+          <h3>공백 포함 글자수</h3>
+          <p>가장 일반적인 기준입니다. 띄어쓰기와 줄바꿈을 모두 글자로 셉니다. 대부분의 채용 사이트와 자기소개서 입력창이 이 기준을 씁니다. 문단을 나누면 줄바꿈도 한 글자로 계산되므로, 문단이 많을수록 실제 내용은 짧아집니다.</p>
+          <h3>공백 제외 글자수</h3>
+          <p>띄어쓰기와 줄바꿈, 탭을 제외하고 실제 글자만 셉니다. 블로그 원고 분량이나 보고서 글자수를 확인할 때 씁니다. 같은 문장이라도 공백 제외로 세면 보통 10~20% 적게 나옵니다.</p>
+          <h3>바이트(byte) 기준</h3>
+          <p>영문·숫자·공백은 1바이트, 한글은 UTF-8에서 3바이트입니다. 예전 시스템이나 일부 게시판은 “4,000byte 이내”처럼 용량 기준을 쓰기 때문에, 한글 1,300자 정도면 이미 4,000바이트에 가까워집니다. API나 데이터베이스 입력 제한을 확인할 때도 이 값이 기준이 됩니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">기준별 계산 예시</caption>
+              <thead><tr><th>문장</th><th class="num">공백 포함</th><th class="num">공백 제외</th><th class="num">UTF-8 바이트</th></tr></thead>
+              <tbody>
+                <tr><td>안녕하세요 (5자)</td><td class="num">5</td><td class="num">5</td><td class="num">15</td></tr>
+                <tr><td>Hello World (11자)</td><td class="num">11</td><td class="num">10</td><td class="num">11</td></tr>
+                <tr><td>오늘 날씨가 좋습니다 (11자)</td><td class="num">11</td><td class="num">9</td><td class="num">31</td></tr>
+                <tr><td>자기소개서 1,000자</td><td class="num">1,000</td><td class="num">약 850</td><td class="num">약 2,800</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>활용 팁</h2>
+          <ul>
+            <li><strong>지원서는 공백 포함으로 여유 있게.</strong> 1,000자 제한이라면 950자 안팎에서 마무리하면 입력창에서 잘리거나 초과 경고가 뜨지 않습니다.</li>
+            <li><strong>문단 나누기 전에 세세요.</strong> 줄바꿈도 한 글자로 계산됩니다. 문단을 세 개로 나누면 세 글자가 늘어납니다.</li>
+            <li><strong>블로그는 1,500~2,500자를 목표로.</strong> 검색 노출을 노린다면 너무 짧은 글보다 사례와 설명이 담긴 글이 유리합니다.</li>
+            <li><strong>바이트 제한이 있는 게시판은 여유를 두세요.</strong> 특수문자·이모지는 4바이트 이상을 차지해 예상보다 빨리 한도에 닿습니다.</li>
+          </ul>
+
+          <h2>분량을 줄이는 현실적인 방법</h2>
+          <p>글자수를 세다 보면 “1,000자인데 1,050자가 필요하다” 같은 상황이 생깁니다. 이때 문장을 억지로 늘리면 글이 늘어지고, 반대로 잘라내면 핵심이 사라집니다. 우선순위는 이렇습니다. 첫째, 같은 뜻을 반복하는 문장을 찾아 지웁니다. “정말로”, “사실”, “매우” 같은 강조 부사는 대부분 없어도 뜻이 유지됩니다. 둘째, 문단을 하나로 합쳐 줄바꿈을 줄입니다. 셋째, 예시를 하나로 압축합니다. 이 세 가지만 해도 보통 5~10%가 줄어듭니다.</p>
+          <p>분량을 늘려야 한다면 형용사를 붙이기보다 <strong>구체적인 사례와 숫자</strong>를 넣으세요. “성실하게 일했습니다”보다 “3년 동안 결근 없이 담당 물량을 20% 늘렸습니다”가 같은 글자수로 훨씬 강한 문장이 됩니다. 채용 담당자는 글자수를 세지 않지만, 무엇을 했는지는 읽습니다.</p>
+
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details><summary>줄바꿈도 글자로 세나요?</summary><div class="a">공백 포함 기준에서는 셉니다. 이 도구는 줄바꿈을 한 글자로 계산하고, 줄수는 Enter로 나눈 줄의 개수로 표시합니다.</div></details>
+            <details><summary>이모지는 어떻게 계산되나요?</summary><div class="a">글자수는 화면에 보이는 단위로 1자로 세지만, UTF-8 바이트는 4바이트 이상입니다. 바이트 제한이 있는 곳에서는 이모지를 줄이는 편이 안전합니다.</div></details>
+            <details><summary>입력한 내용이 저장되나요?</summary><div class="a">저장되지 않습니다. 브라우저 메모리에서만 계산되고, 새로고침하거나 탭을 닫으면 사라집니다. 민감한 문장도 안심하고 붙여넣을 수 있습니다.</div></details>
+            <details><summary>워드나 한글의 글자수와 왜 다른가요?</summary><div class="a">프로그램마다 공백·줄바꿈·특수문자를 세는 규칙이 조금씩 다릅니다. 제출처 기준이 있다면 그 사이트의 입력창에 직접 붙여넣어 확인하는 것이 가장 정확합니다.</div></details>
+            <details><summary>모바일에서도 쓸 수 있나요?</summary><div class="a">됩니다. 휴대폰에서 붙여넣기·복사도 그대로 동작하며, 숫자는 입력하는 동안 실시간으로 갱신됩니다.</div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="../../assets/js/text-counter.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">끌</span>
+          <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+        </a>
+        <p>일상에서 바로 쓰는 무료 웹 도구 · 절세 계산기 · 일자리·지원금 정보 허브.<br>모든 도구의 파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>섹션</h4>
+        <ul>
+          <li><a href="../../tools/">웹 도구</a></li>
+          <li><a href="../../money/">절세·금융</a></li>
+          <li><a href="../../jobs/">일자리·지원금</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>끌림픽</h4>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용안내</a></li>
+          <li><a href="../../contact/">문의</a></li>
+          <li><a href="mailto:audwls4h@gmail.com">audwls4h@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 끌림픽 (KKEULLIM PICK). All rights reserved.</span>
+      <span class="meta"><span>최종 수정: 2026년 12월 17일 · 끌림픽 편집</span><span>문의: audwls4h@gmail.com</span></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
