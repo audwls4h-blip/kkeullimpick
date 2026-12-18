@@ -645,6 +645,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .tool-card, .guide, .doc-card { padding: 20px; border-radius: 18px; }
   .stat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .container { padding: 0 18px; }
+  /* 히어로 버튼 3개: 좁은 화면에서 줄바꿈되면 각 줄을 꽉 채워 정렬 */
+  .hero .btn-row .btn { flex: 1 1 auto; }
 }
 
 /* ---------- job notices (2026-12-18 추가) ---------- */
