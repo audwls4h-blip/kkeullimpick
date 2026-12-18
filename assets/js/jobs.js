@@ -1,4 +1,4 @@
-/* /jobs/ 채용 나침반: 카테고리 탭 · 실시간 검색 · 필터 (ES5) */
+/* /jobs/ 끌림픽 채용관: 카테고리 탭 · 실시간 검색 · 필터 (ES5) */
 (function () {
   var grid = document.getElementById("jobs-grid");
   if (!grid) return;

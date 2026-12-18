@@ -669,24 +669,24 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 980px) { .job-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .job-spec { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- 채용 나침반 (/jobs/) : 2026-12-18 리뉴얼 ---------- */
+/* ---------- 끌림픽 채용관 (/jobs/) : 2026-12-18 리뉴얼 ---------- */
 .jobs-head {
   background:
     radial-gradient(120% 120% at 100% 0%, #eef4ff 0%, rgba(238, 244, 255, 0) 55%),
     linear-gradient(180deg, #f8fafc, #f8fafc);
 }
-.compass-head { display: flex; align-items: flex-start; gap: 14px; margin-top: 6px; }
-.compass-mark {
+.jobs-hero { display: flex; align-items: flex-start; gap: 14px; margin-top: 6px; }
+.jobs-mark {
   flex: none; display: grid; place-items: center; width: 46px; height: 46px;
-  border-radius: 14px; background: linear-gradient(150deg, #1e3a8a, #4f46e5);
-  font-size: 22px; box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.7);
+  border-radius: 14px; background: linear-gradient(140deg, #3b82f6, #2563eb 55%, #1e40af);
+  color: #fff; box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.65);
 }
-.compass-title { margin: 0; font-size: 27px; letter-spacing: -0.035em; color: #1e293b; }
-.compass-lead { margin: 4px 0 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--muted); }
-.compass-lead b { color: var(--primary); font-weight: 800; }
-.compass-lead b:first-child { color: #ef4444; }
-.compass-board { margin: 8px 0 0; font-size: 12.5px; color: #94a3b8; letter-spacing: -0.01em; }
-.compass-board b { color: #475569; font-weight: 800; }
+.jobs-mark svg { width: 22px; height: 22px; }
+.jobs-title { margin: 0; font-size: 27px; letter-spacing: -0.035em; color: #1e293b; }
+.jobs-lead { margin: 4px 0 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--muted); }
+.jobs-lead b { color: var(--primary-strong); font-weight: 800; }
+.jobs-board { margin: 8px 0 0; font-size: 12.5px; color: #94a3b8; letter-spacing: -0.01em; }
+.jobs-board b { color: #475569; font-weight: 800; }
 
 .jobs-section { padding-top: 18px; }
 .jtabs {
@@ -715,9 +715,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 .jfilter-toggle {
   display: none; width: 100%; height: 44px; margin-top: 8px; cursor: pointer;
-  border-radius: 12px; border: 1.5px solid #ef4444; background: #fff;
-  color: #ef4444; font: inherit; font-size: 14.5px; font-weight: 800;
+  border-radius: 12px; border: 1.5px solid #c7dcff; background: var(--primary-soft);
+  color: var(--primary-strong); font: inherit; font-size: 14.5px; font-weight: 800;
 }
+.jfilter-toggle:hover { border-color: var(--primary); }
 .jfilters { display: block; }
 .jchip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .jchip {
@@ -798,7 +799,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 980px) {
   .jgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .compass-title { font-size: 24px; }
+  .jobs-title { font-size: 24px; }
 }
 @media (max-width: 700px) {
   .jfilter-toggle { display: block; }
@@ -814,8 +815,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .jc-dday { font-size: 12px; }
   .jc-status { font-size: 10.5px; }
   .jc-go { font-size: 11px; }
-  .compass-mark { width: 40px; height: 40px; font-size: 19px; border-radius: 12px; }
-  .compass-lead { font-size: 14px; }
+  .jobs-mark { width: 40px; height: 40px; border-radius: 12px; }
+  .jobs-mark svg { width: 19px; height: 19px; }
+  .jobs-lead { font-size: 14px; }
   .jobs-count { font-size: 12.5px; }
 }
 @media (max-width: 380px) {
