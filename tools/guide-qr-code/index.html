@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR코드 제작 기준 — 인쇄 크기·여백·오류 정정 | 끌림픽</title>
+<meta name="description" content="인쇄·와이파이·모임용 QR코드의 최소 크기, 조용한 영역 4칸, 오류 정정 수준 L·M·Q·H 고르는 법과 스캔 테스트 체크리스트를 정리했습니다.">
+<meta name="google-adsense-account" content="ca-pub-9476340328436573">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="끌림픽 (KKEULLIM PICK)">
+<meta property="og:title" content="QR코드 제작 기준 — 인쇄 크기·여백·오류 정정 | 끌림픽">
+<meta property="og:description" content="인쇄·와이파이·모임용 QR코드의 최소 크기, 조용한 영역 4칸, 오류 정정 수준 L·M·Q·H 고르는 법과 스캔 테스트 체크리스트를 정리했습니다.">
+<link rel="canonical" href="https://kkeullimpick.com/tools/guide-qr-code/">
+<meta property="og:url" content="https://kkeullimpick.com/tools/guide-qr-code/">
+<meta name="robots" content="index,follow">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css?v=1797554567">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9476340328436573" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BCEBGLHPB8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BCEBGLHPB8');
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="끌림픽 홈">
+      <span class="brand-mark" aria-hidden="true">끌</span>
+      <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+          <a href="../../">홈</a>
+          <a href="../../tools/" aria-current="page">웹 도구</a>
+          <a href="../../money/">절세·금융</a>
+          <a href="../../jobs/">일자리·지원금</a>
+          <a href="../../about/">소개</a>
+          <a href="../../contact/">문의</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<!-- MANIFEST entry (kkeullimpick-site-src/build.py 의 MANIFEST에 tools/text-counter 항목 뒤, guide-image-compression 앞 또는 뒤에 추가):
+("tools/guide-qr-code/index.html",
+ "QR코드 제작 기준 — 인쇄 크기·여백·오류 정정 | 끌림픽",
+ "인쇄·와이파이·모임용 QR코드의 최소 크기, 조용한 영역 4칸, 오류 정정 수준 L·M·Q·H 고르는 법과 스캔 테스트 체크리스트를 정리했습니다.",
+ "guide-qr-code.html", 2, "tools"),
+-->
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치"><a href="../../">홈</a><span class="sep">/</span><a href="../">웹 도구</a><span class="sep">/</span><span>QR 코드 가이드</span></nav>
+      <h1 class="page-title">인쇄·와이파이·모임용 QR코드 제작 기준</h1>
+      <p class="page-desc">QR 코드는 그림이 아니라 규격입니다. 최소 크기 2cm, 사방 여백 4칸, 오류 정정 수준 L·M·Q·H를 언제 고르는지와 인쇄 전에 꼭 해야 할 스캔 테스트를 정리했습니다.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:22px;">
+    <div class="container">
+      <div class="card card-span-6 feature mt-0" style="padding:26px;">
+        <div class="stat-strip" style="margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));">
+          <div class="stat"><b>2×2cm</b><span>인쇄 최소 크기 (스캔 거리의 1/10)</span></div>
+          <div class="stat"><b>4칸</b><span>사방에 반드시 남길 빈 여백</span></div>
+          <div class="stat"><b>7~30%</b><span>오류 정정 수준 L~H의 복원 여유</span></div>
+        </div>
+      </div>
+
+      <div class="guide mt-24">
+        <div class="prose">
+          <h2>QR 코드는 그림이 아니라 규격입니다</h2>
+          <p>QR 코드는 1994년 일본 덴소웨이브가 만든 2차원 바코드로, 지금은 ISO/IEC 18004 국제 표준으로 관리됩니다. 작은 정사각형 점 하나를 <strong>모듈</strong>이라고 부르는데, 가장 작은 버전 1은 21×21개 모듈이고 버전이 올라갈 때마다 가로·세로가 4모듈씩 커져 최대 버전 40은 177×177개가 됩니다.</p>
+          <p>담는 내용이 길어질수록 버전이 올라가고 모듈이 촘촘해집니다. 인쇄 크기를 고정해 두면 모듈 하나의 실제 크기가 작아져 스캔이 어려워지는데, “예쁘게 나왔는데 찍히지 않는” QR의 원인은 대부분 여기 있습니다. 세 모서리의 큰 사각형(파인더 패턴)과 그 주변 여백은 리더가 코드를 찾는 기준점이라 로고나 사진으로 가리면 복원이 되지 않습니다.</p>
+
+          <h2>크기: 최소 2cm, 스캔 거리의 10분의 1</h2>
+          <p>인쇄물에 쓰는 QR 코드의 실질적인 하한선은 가로세로 <strong>2cm</strong>입니다. 이보다 작으면 모듈이 카메라 해상 한계에 가까워져, 요즘 휴대폰도 초점을 맞추기 어려워합니다. 여유가 있으면 2.5~3cm로 키우는 편이 빠르고 안정적으로 읽힙니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">스캔 거리별 QR 코드 최소 크기</caption>
+              <thead><tr><th>사람들이 서는 거리</th><th>QR 코드 최소 한 변</th><th>쓰는 곳 예시</th></tr></thead>
+              <tbody>
+                <tr><td>30cm</td><td>약 3cm</td><td>명함, 손에 드는 전단</td></tr>
+                <tr><td>1m</td><td>약 10cm</td><td>테이블 안내판, 매장 포스터</td></tr>
+                <tr><td>2m</td><td>약 20cm</td><td>복도 포스터, 출입구 안내판</td></tr>
+                <tr><td>5m</td><td>약 50cm</td><td>현수막, 외부 배너</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>“스캔 거리의 10분의 1”은 널리 쓰이는 경험칙입니다. 가장 가까이 올 수 있는 거리가 아니라 <strong>사람들이 실제로 서 있는 거리</strong>를 기준으로 잡으십시오. 픽셀 크기와 인쇄 크기는 별개이므로, 2cm로 인쇄할 QR은 300~400px 이상, 5cm 이상으로 인쇄할 QR은 800px 이상으로 만들어야 가장자리가 뭉개지지 않습니다.</p>
+
+          <h2>여백과 색: 조용한 영역과 대비</h2>
+          <p>QR 코드 사방에는 <strong>모듈 4개 폭의 빈 여백(조용한 영역)</strong>이 규격상 반드시 필요합니다. 스캐너가 이 빈 테두리로 코드의 시작과 끝을 찾기 때문입니다. 2cm 코드라면 여백까지 합쳐 2.5~3cm 자리를 확보해야 하고, 그 안에 글자·테두리·사진·접는 선이 들어오면 인식률이 급격히 떨어집니다.</p>
+          <ul>
+            <li><strong>색은 어둡게, 배경은 밝게</strong> — 검은 코드에 흰 배경이 기본이며, 색을 넣더라도 대비가 충분해야 합니다. 어두운 바탕에 흰 QR은 읽지 못하는 스캐너가 있습니다.</li>
+            <li><strong>인쇄는 K 100% 단색 검정</strong> — CMYK 네 색을 겹쳐 검정을 만들면 판이 어긋날 때 가장자리가 흐려집니다.</li>
+            <li><strong>JPG로 저장하지 않기</strong> — 손실 압축으로 흑백 경계에 얼룩이 생깁니다. PNG로 저장하거나 인쇄소에 벡터 파일을 넘기세요.</li>
+          </ul>
+
+          <h2>오류 정정 수준 L·M·Q·H, 무엇을 고를까</h2>
+          <p>QR 코드는 일부가 긁히거나 가려져도 남은 데이터로 원본을 복원합니다. 복원 여유가 얼마인지에 따라 네 단계로 나뉩니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">QR 코드 오류 정정 수준</caption>
+              <thead><tr><th>수준</th><th>복원 여유</th><th>권장 상황</th></tr></thead>
+              <tbody>
+                <tr><td>L</td><td>약 7%</td><td>화면 전용, 내용이 길어 모듈을 줄여야 할 때</td></tr>
+                <tr><td>M</td><td>약 15%</td><td>깨끗한 인쇄물·웹·슬라이드 (기본값)</td></tr>
+                <tr><td>Q</td><td>약 25%</td><td>가운데 로고 삽입, 스티커·라벨처럼 마모가 예상될 때</td></tr>
+                <tr><td>H</td><td>약 30%</td><td>야외 포스터·현수막, 물기·먼지·긁힘이 있는 현장</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>수준을 올리면 복원 여유가 커지는 대신 여분 데이터가 함께 늘어 같은 내용이라도 더 촘촘해집니다. 인쇄 면적이 좁고 깨끗한 환경이라면 M, 훼손 위험이 크거나 로고를 넣는다면 H가 현실적인 기준입니다. 로고는 QR 면적의 10~15% 안쪽으로 작게 넣고, 파인더 패턴 세 곳은 절대 침범하지 마십시오.</p>
+
+          <h2>와이파이·모임·인쇄, 상황별로 담을 것</h2>
+          <ul>
+            <li><strong>매장 와이파이</strong> — 텍스트 입력란에 <code>WIFI:T:WPA;S:네트워크이름;P:비밀번호;;</code> 형식으로 넣으면 최신 아이폰·안드로이드 카메라가 접속을 제안합니다. 비밀번호를 바꾸면 QR도 새로 만들어 붙여야 합니다.</li>
+            <li><strong>모임·단체방 초대</strong> — 초대 링크를 그대로 담으면 길어서 촘촘해집니다. 가능한 한 짧은 주소를 쓰고, 링크에 추적 파라미터가 붙어 있으면 떼어내세요.</li>
+            <li><strong>전단·명함·안내판</strong> — 인쇄 크기를 먼저 정하고, 그 크기에서 모듈이 충분히 커지는지 확인합니다. 재단선·접히는 자리에서는 5mm 이상 띄우세요.</li>
+          </ul>
+
+          <h2>끌림픽 QR 코드 생성기로 만드는 법</h2>
+          <p><a class="text-link" href="../qr-generator/">QR 코드 생성기</a>는 링크나 텍스트를 넣으면 브라우저 안에서 바로 QR 이미지를 만듭니다. 입력한 내용은 서버로 전송되지 않습니다.</p>
+          <div class="steps">
+            <div class="step"><span class="num">1</span><b>내용 입력</b><p>URL이나 와이파이 문자열을 넣습니다. 글자가 길수록 모듈 수가 늘어나는 것을 화면에서 확인할 수 있습니다.</p></div>
+            <div class="step"><span class="num">2</span><b>오류 정정 수준</b><p>깨끗한 인쇄물은 M, 로고나 야외 노출이 있으면 Q나 H를 고릅니다.</p></div>
+            <div class="step"><span class="num">3</span><b>크기와 여백</b><p>이미지 크기는 128~1,024px, 여백은 0~8칸까지 조절합니다. 인쇄용이라면 여백을 4칸 이상으로 두세요.</p></div>
+            <div class="step"><span class="num">4</span><b>PNG 다운로드</b><p>만들어진 QR을 내려받아 전단·안내문·와이파이 카드에 붙입니다.</p></div>
+          </div>
+          <div class="callout"><b>인쇄 전 스캔 테스트</b> — 실제 크기로 한 장 시험 인쇄한 뒤 아이폰과 안드로이드 각각으로, 밝은 곳과 어두운 곳에서, 사람들이 실제로 서는 거리에서 읽어 보십시오. 테스트 인쇄 한 장이 수천 장의 재인쇄를 막아 줍니다.</div>
+
+          <h2>자주 하는 실수</h2>
+          <ul>
+            <li><strong>여백을 0칸으로 두기</strong> — 코드를 다른 글자나 그림에 바짝 붙이면 스캔 실패의 가장 흔한 원인이 됩니다.</li>
+            <li><strong>긴 URL을 그대로 넣기</strong> — 추적용 파라미터가 붙은 주소는 모듈을 두 배 가까이 늘립니다. 짧은 주소를 쓰세요.</li>
+            <li><strong>사진 위에 반투명 QR 얹기</strong> — 배경이 복잡하면 대비가 무너집니다. 단색 밝은 바탕 위에 올려야 합니다.</li>
+            <li><strong>색 반전(어두운 배경에 흰 QR)</strong> — 일부 스캐너가 읽지 못합니다. 꼭 필요하면 여러 기기로 시험하세요.</li>
+            <li><strong>작게 만든 PNG를 크게 확대 인쇄</strong> — 모듈 경계가 뭉개집니다. 최종 인쇄 크기에 맞는 픽셀로 다시 만드세요.</li>
+          </ul>
+
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details><summary>만든 QR 코드에 유효기간이 있나요?</summary><div class="a">없습니다. 내용을 QR 안에 직접 담는 정적 코드라서 기한이 지나지 않습니다. 다만 담긴 주소가 바뀌거나 와이파이 비밀번호가 바뀌면 QR을 새로 만들어 다시 인쇄해야 합니다.</div></details>
+            <details><summary>오류 정정 수준을 H로 올리면 더 잘 읽히나요?</summary><div class="a">복원 여유는 커지지만 같은 내용도 더 촘촘해져 모듈이 작아집니다. 작은 인쇄물에서는 오히려 불리할 수 있으니, 훼손 위험이 크지 않다면 M이면 충분합니다.</div></details>
+            <details><summary>와이파이 QR 코드는 어떻게 인식되나요?</summary><div class="a">최신 아이폰·안드로이드 기본 카메라가 WIFI 형식 문자열을 읽고 연결을 제안합니다. 기기·버전에 따라 카메라 앱이 지원하지 않을 수 있으니 매장에 붙이기 전에 손님들이 쓰는 기기로 확인해 보세요.</div></details>
+            <details><summary>인쇄소에는 어떤 파일을 넘겨야 하나요?</summary><div class="a">가장 안전한 것은 확대해도 깨지지 않는 벡터 파일(SVG·PDF)입니다. PNG를 넘긴다면 최종 인쇄 크기에서 300dpi 이상이 되도록 크게 만드세요. JPG는 흑백 경계가 흐려지므로 피합니다.</div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">끌</span>
+          <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+        </a>
+        <p>일상에서 바로 쓰는 무료 웹 도구 · 절세 계산기 · 일자리·지원금 정보 허브.<br>모든 도구의 파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>섹션</h4>
+        <ul>
+          <li><a href="../../tools/">웹 도구</a></li>
+          <li><a href="../../money/">절세·금융</a></li>
+          <li><a href="../../jobs/">일자리·지원금</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>끌림픽</h4>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용안내</a></li>
+          <li><a href="../../contact/">문의</a></li>
+          <li><a href="mailto:audwls4h@gmail.com">audwls4h@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 끌림픽 (KKEULLIM PICK). All rights reserved.</span>
+      <span class="meta"><span>최종 수정: 2026년 12월 26일 · 끌림픽 편집</span><span>문의: audwls4h@gmail.com</span></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js?v=1797554567" defer></script>
+</body>
+</html>
