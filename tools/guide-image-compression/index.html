@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNG·JPG·WebP 차이와 이미지 압축 가이드 | 끌림픽</title>
+<meta name="description" content="PNG·JPG·WebP의 차이, 해상도·형식·품질을 줄이는 순서, 채용 제출·블로그용 목표 기준과 자주 하는 실수를 정리했습니다.">
+<meta name="google-adsense-account" content="ca-pub-9476340328436573">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="끌림픽 (KKEULLIM PICK)">
+<meta property="og:title" content="PNG·JPG·WebP 차이와 이미지 압축 가이드 | 끌림픽">
+<meta property="og:description" content="PNG·JPG·WebP의 차이, 해상도·형식·품질을 줄이는 순서, 채용 제출·블로그용 목표 기준과 자주 하는 실수를 정리했습니다.">
+<link rel="canonical" href="https://kkeullimpick.com/tools/guide-image-compression/">
+<meta property="og:url" content="https://kkeullimpick.com/tools/guide-image-compression/">
+<meta name="robots" content="index,follow">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css?v=1797554567">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9476340328436573" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BCEBGLHPB8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BCEBGLHPB8');
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="끌림픽 홈">
+      <span class="brand-mark" aria-hidden="true">끌</span>
+      <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+          <a href="../../">홈</a>
+          <a href="../../tools/" aria-current="page">웹 도구</a>
+          <a href="../../money/">절세·금융</a>
+          <a href="../../jobs/">일자리·지원금</a>
+          <a href="../../about/">소개</a>
+          <a href="../../contact/">문의</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치"><a href="../../">홈</a><span class="sep">/</span><a href="../">웹 도구</a><span class="sep">/</span><span>이미지 압축 가이드</span></nav>
+      <h1 class="page-title">PNG·JPG·WebP 차이와 제출·블로그용 이미지 압축 가이드</h1>
+      <p class="page-desc">형식마다 강점이 다르고, 줄여야 할 것은 형식보다 먼저 해상도입니다. 채용 사이트의 용량 제한부터 블로그 대표 이미지까지, 목표에 맞게 줄이는 순서를 정리했습니다.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:22px;">
+    <div class="container">
+      <div class="card card-span-6 feature mt-0" style="padding:26px;">
+        <div class="stat-strip" style="margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));">
+          <div class="stat"><b>PNG</b><span>무손실 · 투명 배경 · 글자·도표에 강함</span></div>
+          <div class="stat"><b>JPG</b><span>사진에 강함 · 호환성 최고</span></div>
+          <div class="stat"><b>WebP</b><span>같은 화질에서 더 작은 파일</span></div>
+        </div>
+      </div>
+
+      <div class="guide mt-24">
+        <div class="prose">
+          <h2>이미지가 무거워지는 진짜 이유</h2>
+          <p>요즘 휴대폰 사진은 한 장에 3~8MB가 넘습니다. 화소 수가 1,200만 화소를 넘고, 원본 그대로 저장하기 때문입니다. 내 기기에서는 용량이 문제가 되지 않지만, <strong>채용 사이트에 올리거나 블로그에 붙이거나 메일로 보내는 순간</strong> “가로 1,000px 이하, 500KB 이하” 같은 제한에 걸립니다.</p>
+          <p>압축은 세 가지 손잡이로 합니다. <strong>① 픽셀 수(해상도) 줄이기 ② 형식 바꾸기 ③ 품질 낮추기</strong>입니다. 사람 눈에 거의 차이가 나지 않으면서 용량이 크게 주는 순서는 정해져 있습니다. 해상도를 먼저 줄이고, 그다음 형식과 품질을 만지십시오. 품질만 계속 낮추면 파일은 여전히 무겁고 화질만 뭉개집니다.</p>
+
+          <h2>PNG·JPG·WebP, 무엇이 다른가</h2>
+          <p>세 형식은 압축 방식이 다릅니다. PNG는 원본 픽셀을 그대로 보존하는 무손실 압축이라 글자 끝이나 도표 선이 또렷하지만, 사진처럼 색이 계속 변하는 이미지에서는 용량이 크게 늘어납니다. JPG는 사람이 덜 민감한 색 차이를 버리는 손실 압축으로, 사진에 가장 잘 맞습니다. WebP는 JPG보다 나중에 나온 손실 압축 형식으로, 같은 화질에서 보통 JPG의 70~80% 수준까지 작아집니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">PNG·JPG·WebP 비교</caption>
+              <thead><tr><th>형식</th><th>압축</th><th>투명 배경</th><th>유리한 대상</th><th>주의할 점</th></tr></thead>
+              <tbody>
+                <tr><td>PNG</td><td>무손실</td><td>지원</td><td>글자·도표·스크린샷·로고</td><td>사진에 쓰면 용량이 몇 배로 커짐</td></tr>
+                <tr><td>JPG</td><td>손실</td><td>미지원</td><td>인물 사진·풍경</td><td>저장할 때마다 화질 손실이 누적</td></tr>
+                <tr><td>WebP</td><td>손실·무손실</td><td>지원</td><td>블로그·홈페이지 이미지</td><td>아주 오래된 프로그램에서는 안 열릴 수 있음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>투명 배경이 있는 PNG를 JPG로 바꾸면 투명한 부분이 흰색이나 검은색으로 채워집니다. 로고·아이콘·도장 같은 이미지는 PNG나 WebP로 남기고, 배경이 필요 없는 인물 사진만 JPG로 바꾸는 것이 안전합니다.</p>
+
+          <h2>순서: 해상도 → 형식 → 품질</h2>
+          <p>가로 4,000px짜리 사진을 1,200px로 줄이면 전체 픽셀 수가 약 11분의 1로 줄어 용량도 거의 같은 비율로 빠집니다. 반면 품질을 90%에서 70%로 낮춰 얻는 감소는 보통 20~30% 수준입니다. 그래서 제출처가 “1,000px, 500KB 이하”를 요구하면 <strong>품질 슬라이더를 내리기 전에 최대 가로·세로 픽셀을 먼저 줄여야</strong> 합니다.</p>
+          <p>픽셀은 인쇄 크기와 해상도로 계산합니다. 예를 들어 3.5×4.5cm 증명사진을 300dpi로 뽑으려면 가로 413px, 세로 531px 정도면 충분합니다. 화면으로만 보는 블로그 대표 이미지는 가로 1,200px이면 고해상도 휴대폰 화면에서도 흐려지지 않습니다.</p>
+
+          <h2>상황별 목표 기준</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">용도별 이미지 압축 기준 예시</caption>
+              <thead><tr><th>용도</th><th>해상도 목표</th><th>형식·품질</th><th>용량 감각</th></tr></thead>
+              <tbody>
+                <tr><td>채용·지원 사이트 사진</td><td>공지 규격 우선 (예: 가로 1,000px 이하)</td><td>JPG · 품질 0.8</td><td>300~500KB 이하</td></tr>
+                <tr><td>증명사진 제출</td><td>413×531px (3.5×4.5cm · 300dpi)</td><td>JPG</td><td>200KB 안팎</td></tr>
+                <tr><td>블로그 대표 이미지</td><td>가로 1,200px</td><td>JPG 또는 WebP · 품질 0.8</td><td>200~300KB</td></tr>
+                <tr><td>본문 스크린샷·도표</td><td>가로 1,000px 이내</td><td>PNG 또는 WebP</td><td>글자가 또렷하면 충분</td></tr>
+                <tr><td>메일·메신저 첨부</td><td>가로 1,600px 이하</td><td>JPG · 품질 0.8</td><td>500KB 안팎</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>기관과 서비스마다 규격이 다르므로, 지원하려는 사이트가 공지한 픽셀·용량·형식을 항상 우선하십시오. 공지에 “JPG만”이라고 적혀 있으면 WebP로 만들었다가 업로드가 거부됩니다.</p>
+
+          <h2>끌림픽 도구로 줄이는 순서</h2>
+          <div class="steps">
+            <div class="step"><span class="num">1</span><b>리사이저 열기</b><p>픽셀까지 줄일 때는 <a class="text-link" href="../image-compressor/">이미지 용량 줄이기·리사이저</a>, 형식만 바꿀 때는 <a class="text-link" href="../image-converter/">포맷 변환기</a>를 엽니다.</p></div>
+            <div class="step"><span class="num">2</span><b>해상도·형식·품질 입력</b><p>최대 가로·세로에 목표 픽셀을 넣고, 사진이면 JPG나 WebP, 품질은 0.75~0.85로 둡니다.</p></div>
+            <div class="step"><span class="num">3</span><b>결과 확인</b><p>압축률과 변환 후 용량을 보고, 제한을 넘으면 해상도나 품질을 한 단계 더 낮춥니다.</p></div>
+            <div class="step"><span class="num">4</span><b>다운로드</b><p>마음에 드는 결과만 내려받습니다. 원본 파일은 덮어쓰지 않고 그대로 남습니다.</p></div>
+          </div>
+          <p>두 도구 모두 파일을 서버로 보내지 않고 브라우저 안에서만 처리합니다. 신분증 사진이나 지원서용 사진처럼 민감한 이미지도 기기 밖으로 나가지 않습니다. 형식만 바꿀 때는 변환기의 권장 품질인 0.9에서 시작해 보세요.</p>
+          <div class="callout"><b>원본은 그대로 둡니다</b> — 도구는 원본 이미지를 바꾸지 않고 사본을 만듭니다. 나중에 더 큰 해상도가 필요해질 때를 대비해 원본은 따로 보관하고, 제출·업로드용 사본만 압축하십시오.</div>
+
+          <h2>자주 하는 실수</h2>
+          <ul>
+            <li><strong>사진을 PNG로 저장</strong> — 같은 사진이 JPG보다 5~10배 커집니다. 사진은 JPG·WebP가 원칙입니다.</li>
+            <li><strong>JPG를 JPG로 반복 저장</strong> — 손실이 쌓여 화질이 뭉개집니다. 편집은 원본으로 하고 마지막에 한 번만 내보내십시오.</li>
+            <li><strong>작게 만든 이미지를 다시 확대</strong> — 줄어든 픽셀은 되살아나지 않습니다. 큰 원본에서 한 번에 목표 크기로 줄이십시오.</li>
+            <li><strong>형식만 바꿔서 용량 조건을 맞추려는 경우</strong> — PNG나 고화질 사진은 형식만 바꿔도 제한을 넘습니다. 해상도를 먼저 줄이세요.</li>
+            <li><strong>파일명에 한글·공백·특수문자</strong> — 일부 지원 사이트가 업로드를 거부합니다. 영문과 숫자로 짧게 짓는 편이 안전합니다.</li>
+          </ul>
+
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details><summary>PNG로 압축했는데 용량이 거의 그대로입니다.</summary><div class="a">PNG는 무손실 형식이라 품질을 낮춰도 화질을 버리지 않습니다. 사진이라면 저장 형식을 JPG나 WebP로 바꾸고 해상도를 줄이세요. 도표·글자 이미지라면 그대로 PNG를 유지하는 편이 낫습니다.</div></details>
+            <details><summary>품질을 0.8로 낮추면 화질 차이가 눈에 보이나요?</summary><div class="a">인물 사진은 화면에서 거의 구분되지 않습니다. 글자나 날카로운 선이 많은 스크린샷에서 차이가 보이기 쉬운데, 이런 이미지는 JPG로 압축하지 말고 PNG나 WebP를 쓰세요.</div></details>
+            <details><summary>아이폰에서 찍은 HEIC 사진도 되나요?</summary><div class="a">HEIC는 브라우저와 기기에 따라 열리지 않을 수 있습니다. 아이폰 카메라 설정에서 ‘높은 호환성’을 켜 JPEG로 저장하거나, 지원 사이트가 요구하는 형식으로 먼저 바꿔 두세요.</div></details>
+            <details><summary>블로그 이미지는 WebP가 좋나요, JPG가 좋나요?</summary><div class="a">최신 브라우저에서 보는 블로그·홈페이지라면 WebP가 더 가볍습니다. 다만 오래된 프로그램이나 일부 카페·메일에서는 WebP가 열리지 않을 수 있으니, 첨부·제출용은 JPG가 무난합니다.</div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">끌</span>
+          <span class="brand-name">끌림픽<span class="brand-en">KKEULLIM PICK</span></span>
+        </a>
+        <p>일상에서 바로 쓰는 무료 웹 도구 · 절세 계산기 · 일자리·지원금 정보 허브.<br>모든 도구의 파일과 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>섹션</h4>
+        <ul>
+          <li><a href="../../tools/">웹 도구</a></li>
+          <li><a href="../../money/">절세·금융</a></li>
+          <li><a href="../../jobs/">일자리·지원금</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>끌림픽</h4>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용안내</a></li>
+          <li><a href="../../contact/">문의</a></li>
+          <li><a href="mailto:audwls4h@gmail.com">audwls4h@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 끌림픽 (KKEULLIM PICK). All rights reserved.</span>
+      <span class="meta"><span>최종 수정: 2026년 12월 26일 · 끌림픽 편집</span><span>문의: audwls4h@gmail.com</span></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js?v=1797554567" defer></script>
+</body>
+</html>
